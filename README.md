@@ -1,155 +1,157 @@
-# Trackwel - Job Application Tracker
+# TrackWell - Job Application Tracker
 
-Ye mera submission hai Mini Hackathon ke liye. Basically ek job application
-tracker hai - ek board jaisa jaha pe main dekh sakta hu maine kaha kaha apply
-kiya hai, kaunsa stage chal raha hai, aur kaha follow up karna bhool gaya
-(jo ki bahot baar hota hai).
+This is my submission for the Mini Hackathon. Basically it's a job application
+tracker - a board where I can see where I've applied, what stage each
+application is at, and where I forgot to follow up (which happens a lot).
 
-## Ye project hi kyun banaya
+## Why I built this project
 
-Humari class me abhi tak Redux Toolkit nahi padhaya tha, to hackathon ka idea
-ye tha ki jo already pata hai usi se koi cheez akele banao - JS, DOM, React,
-Context API, React Router, Forms, Git/GitHub - tutorial follow kiye bina, docs
-padh padh ke. (Redux baad me khud se add kiya, wo niche bataya hai.)
+Redux Toolkit hadn't been taught in our class yet, so the idea behind the
+hackathon was to build something on your own using what you already know -
+JS, DOM, React, Context API, React Router, Forms, Git/GitHub - without
+following a tutorial, just by reading the docs. (I added Redux later on my
+own, explained below.)
 
-Aur waise bhi main abhi actually jobs ke liye apply kar raha hu aur bhul jata
-tha ki kisse baat hui thi aur kaunsa round chal raha tha,  isliye ek aur
-todo-list clone banane ki jagah maine wo cheez banayi jo mujhe khud kaam aaye.
+And since I'm actually applying to jobs right now and kept forgetting who I'd
+talked to and which round I was in, instead of building yet another todo-list
+clone, I built something that would actually be useful to me.
 
-## Jo cheeze khud se figure out karni padi
+## Things I had to figure out on my own
 
-Kuch cheeze class me thik se cover nahi hui thi to docs padhne pade ya bas try
-karte karte samjha:
+Some things weren't properly covered in class, so I had to read the docs or
+just learn by trying things out:
 
-- **Context API** - basic idea pata tha (props ko 10 level neeche pass nahi
-  padta) but ye nahi pata tha ki provider ke andar add/edit/delete jaisi
-  functions bhi kaise daalein, sirf plain state nahi. useContext ke docs
-  dubara padhe aur kuch examples dekhe. Beech me ek baar sab kuch (app ka data
-  + theme) ek hi context me daal diya tha aur wo bahot messy ho gaya tha to
-  do alag context bana diye - ek applications ke liye, ek sirf dark/light
-  mode ke liye.
-- **useParams (react-router se)** - edit wale page pe pata hona chahiye ki
-  konsi application kholni hai url se (`/edit/:id`). Class me sirf basic
-  routes kiye the, ye wala nahi, to docs check karne pade ki useParams karta
-  kya hai actually.
-- **localStorage** - ye to class me tha hi nahi. Chahta tha ki refresh karne
-  pe data gayab na ho lekin hackathon ke liye backend banane ka time nahi tha,
-  to localStorage.setItem/getItem dhundha aur useEffect ke andar laga diya jo
-  state change hote hi save kar deta hai.
-- **follow up wala feature** (⏰ wala badge) - ye khud ka idea tha kyunki basic
-  version bahot boring lag raha tha. Jab bhi kuch update hota hai ek timestamp
-  save kar deta hu (lastUpdated), aur phir page render hote waqt "kitne din ho
-  gaye" nikaal leta hu, alag se koi isStale flag rakhne ki jagah jo galat bhi
-  ho sakta tha kabhi.
-- **Redux Toolkit** - submission ke baad add kiya kyunki dost log apne
-  projects me use kar rahe the aur mujhe bhi try karna tha ki actually kitna
-  alag hai Context se. Poora app Context se hi hai abhi bhi, sirf applications
-  wala data (jo sabse zyada jagah se read/write hota hai - board, add form,
-  edit form sab) Redux me shift kiya. createSlice se ek slice banayi,
-  configureStore se store, aur localStorage me save karne ke liye
-  store.subscribe() use kiya (useEffect ka jagah, kyunki redux store ke andar
-  hook use nahi kar sakte). Thunks/middleware jaisa kuch nahi lagaya, sab kuch
-  synchronous hi hai to jarurat nahi padi.
-- **Pin/star wala feature** - jaise follow-up wala tha, ye bhi apna hi idea
-  tha. Kabhi kabhi ek company sabse zyada important lagti hai (jaise dream
-  company ya bahot acha offer lag raha ho) aur wo baaki cards ke beech me kahi
-  niche scroll karke dhundhni padti thi. Ab har card pe ek star button hai,
-  click karo to `pinned: true` ho jata hai aur wo apne column
-  (Applied/Interview/Offer/Rejected) me sabse upar chali jati hai.
+- **Context API** - I knew the basic idea (not having to pass props down 10
+  levels), but I didn't know how to put functions like add/edit/delete inside
+  the provider, not just plain state. I read the useContext docs again and
+  looked at some examples. At one point I put everything (app data + theme)
+  into a single context and it got really messy, so I split it into two
+  separate contexts - one for applications, one just for dark/light mode.
+- **useParams (from react-router)** - the edit page needs to know from the
+  URL which application to open (`/edit/:id`). We'd only done basic routes in
+  class, not this, so I had to check the docs to actually understand what
+  useParams does.
+- **localStorage** - this wasn't covered in class at all. I wanted data to
+  survive a refresh, but there wasn't time to build a backend for the
+  hackathon, so I looked up localStorage.setItem/getItem and added it inside
+  a useEffect that saves whenever the state changes.
+- **The follow-up feature** (the ⏰ badge) - this was my own idea because the
+  basic version felt too boring. Whenever something is updated, I save a
+  timestamp (lastUpdated), and then when the page renders I calculate "how
+  many days has it been" instead of keeping a separate isStale flag, which
+  could sometimes end up wrong.
+- **Redux Toolkit** - I added this after the submission because my friends
+  were using it in their projects and I wanted to try it myself to see how
+  different it actually is from Context. The whole app still runs on Context
+  even now, only the applications data (which is read/written from the most
+  places - the board, add form, edit form) was moved to Redux. I created a
+  slice with createSlice, a store with configureStore, and used
+  store.subscribe() to save to localStorage (instead of useEffect, since you
+  can't use hooks inside a redux store). I didn't add anything like
+  thunks/middleware since everything is synchronous, so there was no need.
+- **Pin/star feature** - like the follow-up feature, this was also my own
+  idea. Sometimes one company feels the most important (like a dream company
+  or a really good offer) and it would end up buried somewhere down the
+  column among the other cards. Now every card has a star button - click it
+  and `pinned: true` is set, and it moves to the top of its column
+  (Applied/Interview/Offer/Rejected).
 
-## Ye app karta kya hai
+## What this app does
 
-- Board (home page) - har application ek card ki tarah, Applied / Interview /
-  Offer / Rejected me group hoke. Search box hai company ya role se dhundhne
-  ke liye, aur chips hai poore column hide/show karne ke liye. Har card pe
-  star icon bhi hai - important company ko pin kar do to wo column ke top pe
-  aa jayegi.
-- Add page - naya application daalne ka form. Company aur role dono zaruri
-  hai, aur ek check laga rakha hai ki job ka link http:// ya https:// se hi
-  start ho warna save hi nahi hoga.
-- Edit page - koi bhi field change kar sakte ho status samet, kitne din ho
-  gaye last touch kiye hue wo dikhata hai aur agar 7+ din ho gaye ho kisi
-  active wale pe to ⏰ warning bhi dikha deta hai (7 din kuch random hi rakha
-  hai, bas thik laga).
-- Stats page - funnel view (applied -> interview -> offer -> rejected)
-  percentage ke sath, aur ek bar chart har stage ka.
-- Theme toggle navbar me, dark/light, jo choose kiya wahi yaad rakhta hai.
+- Board (home page) - each application shown as a card, grouped into
+  Applied / Interview / Offer / Rejected. There's a search box to look up by
+  company or role, and chips to hide/show entire columns. Every card also has
+  a star icon - pin an important company and it moves to the top of its
+  column.
+- Add page - a form to add a new application. Both company and role are
+  required, and there's a check that the job link must start with http:// or
+  https://, otherwise it won't save.
+- Edit page - you can change any field including status, it shows how many
+  days it's been since it was last touched, and if it's been 7+ days on an
+  active application it shows an ⏰ warning (7 days is a somewhat arbitrary
+  number, it just felt right).
+- Stats page - a funnel view (applied -> interview -> offer -> rejected)
+  with percentages, and a bar chart for each stage.
+- Theme toggle in the navbar, dark/light, which remembers whatever you
+  chose.
 
-## Class ke concepts kaha use hue
+## Where the class concepts are used
 
-Context API ab sirf ThemeContext.jsx me hai (sirf dark/light mode, apne
-useTheme() hook ke sath). Applications wala data pehle
-context/ApplicationContext.jsx me tha, ab wo store/applicationsSlice.js aur
-store/store.js me chala gaya hai - ApplicationContext.jsx file abhi bhi hai
-lekin ab wo bas ek chota wrapper hook hai jo andar se redux use karta hai
-(`useSelector`/`useDispatch`), taki Dashboard/Add/Edit pages me kuch bhi
-change na karna pade, unka `useApplications()` call karna waisa hi raha.
+Context API is now only in ThemeContext.jsx (just dark/light mode, with its
+own useTheme() hook). The applications data used to be in
+context/ApplicationContext.jsx, and has now moved to
+store/applicationsSlice.js and store/store.js - the ApplicationContext.jsx
+file still exists, but now it's just a small wrapper hook that uses redux
+internally (`useSelector`/`useDispatch`), so that the Dashboard/Add/Edit
+pages didn't need any changes - they still just call `useApplications()` as
+before.
 
-React Router zyada tar App.jsx me hai, total 4 routes (/, /add, /edit/:id,
-/stats), edit page pe useParams aur save hone ke baad redirect karne ke liye
-useNavigate.
+React Router is mostly in App.jsx, with 4 routes total (/, /add, /edit/:id,
+/stats), useParams on the edit page and useNavigate to redirect after
+saving.
 
-Forms AddApplication.jsx aur EditApplication.jsx me hai, controlled inputs,
-validation onBlur pe chalta hai, error text har field ke niche.
+Forms are in AddApplication.jsx and EditApplication.jsx, controlled inputs,
+validation runs onBlur, error text under each field.
 
-useState/useEffect ab bhi form state ke liye hai aur ThemeContext ko
-localStorage me sync karne ke liye. Applications wala localStorage sync ab
-useEffect ki jagah store.subscribe() se hota hai (redux store ke bahar).
-useMemo bhi use kiya board pe taki har keystroke pe poori list filter na ho
-jab tak search term ya filter actually change na ho.
+useState/useEffect are still used for form state and to sync ThemeContext
+with localStorage. Syncing applications data to localStorage now happens
+through store.subscribe() instead of useEffect (outside the redux store).
+useMemo is also used on the board so the whole list doesn't get filtered on
+every keystroke, only when the search term or filter actually changes.
 
 ## Project structure
 
 ```
 src/
   store/
-    applicationsSlice.js      -> applications ka state, CRUD, pin/unpin, follow-up wali logic
-    store.js                   -> redux store + localStorage me save karne wala subscribe
+    applicationsSlice.js      -> applications state, CRUD, pin/unpin, follow-up logic
+    store.js                   -> redux store + the subscribe that saves to localStorage
   context/
-    ApplicationContext.jsx    -> chota wrapper hook (useApplications), andar se redux use karta hai
+    ApplicationContext.jsx    -> small wrapper hook (useApplications), uses redux internally
     ThemeContext.jsx          -> dark/light mode
   components/
     Navbar.jsx                -> nav + theme toggle
-    StageRail.jsx              -> har card pe wo chota progress bar
+    StageRail.jsx              -> the small progress bar on each card
   pages/
-    Dashboard.jsx              -> board / home page, pin button bhi yahi hai
-    AddApplication.jsx         -> add wala form
-    EditApplication.jsx        -> edit + delete wala form
+    Dashboard.jsx              -> board / home page, pin button is here too
+    AddApplication.jsx         -> the add form
+    EditApplication.jsx        -> edit + delete form
     Stats.jsx                  -> funnel + bar chart
     NotFound.jsx                -> 404 page
   App.jsx                       -> routes
-  main.jsx                      -> entry point (redux Provider yahi lagaya hai)
-  index.css                     -> saara css
+  main.jsx                      -> entry point (redux Provider is set up here)
+  index.css                     -> all the css
 ```
 
-## Chalane ke liye
+## How to run
 
 ```bash
 npm install
 npm run dev
 ```
 
-(Redux add karne ke baad `@reduxjs/toolkit` aur `react-redux` bhi
-package.json me hai, `npm install` unko bhi le lega.)
+(After adding Redux, `@reduxjs/toolkit` and `react-redux` are also in
+package.json, `npm install` will pick them up too.)
 
-## Deploy kaise kiya (Vercel pe)
+## How it was deployed (on Vercel)
 
-1. github pe push kiya
-2. vercel.com pe import kiya, framework = Vite
-3. deploy
+1. pushed to github
+2. imported on vercel.com, framework = Vite
+3. deployed
 
-vercel.json me ek rewrite rule daalna pada kyunki uske bina /stats jaise kisi
-page pe refresh karne pe 404 aa jata tha. Samajhne me time laga ki ye
-client side routing ka issue hai, mera code galat nahi tha.
+I had to add a rewrite rule in vercel.json because without it, refreshing on
+a page like /stats would give a 404. It took some time to understand this
+was a client-side routing issue, my code wasn't wrong.
 
-## Aage jo add karna hai time mile to
+## What to add next if there's time
 
-- ek real backend taki data sirf ek browser me hi stuck na rahe
-- asli notifications, abhi to sirf app ke andar ek badge hai
-- csv export - shuru kiya tha, submission tak complete ho ya na ho pata nahi
-- pin kiye hue applications ke liye ek alag filter chip ("Pinned only" jaisa)
+- a real backend so the data isn't stuck in just one browser
+- actual notifications, right now it's just a badge inside the app
+- csv export - started on it, not sure if it'll be finished by submission or
+  not
+- a separate filter chip for pinned applications ("Pinned only" or similar)
 
 ## Honest limitations
 
-Abhi sab kuch localStorage me hi hai. To agar browser data clear kar du ya
-phone pe kholu to laptop wali applications nahi dikhengi. 
+Right now everything is in localStorage. So if I clear the browser data or
+open it on my phone, the applications from my laptop won't show up.

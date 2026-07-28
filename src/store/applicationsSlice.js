@@ -30,8 +30,8 @@ export function needsFollowUp(app) {
   // only applied/interview apps need a follow up, offer/rejected are done deal
   if (app.status != "applied" && app.status != "interview") {
     return false;
-  }
-  // console.log("checking followup for", app.company, daysSince(app.lastUpdated))
+  } 
+  
   return daysSince(app.lastUpdated) >= FOLLOW_UP_DAYS;
 }
 
